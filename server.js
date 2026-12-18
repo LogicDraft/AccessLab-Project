@@ -12,7 +12,7 @@ const RATE_WINDOW = 10 * 60 * 1000;
 
 const app = express();
 app.disable('x-powered-by');
-if (process.env.TRUST_PROXY === '1') app.set('trust proxy', 1);
+if (process.env.TRUST_PROXY === '1' || process.env.VERCEL) app.set('trust proxy', 1);
 
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -68,10 +68,14 @@ app.get('/api/scan', async (req, res) => {
 
 app.use((req, res) => res.status(404).type('text/plain').send('Not found'));
 
-const server = app.listen(PORT, HOST, () => {
-  console.log(`AccessLab is running at http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}`);
-  console.log('  Home       /');
-  console.log('  Lens       /lens/');
-  console.log('  AccessGov  /accessgov/');
-});
-for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, async () => { server.close(); await closeBrowser(); process.exit(0); });
+if (!process.env.VERCEL && require.main === module) {
+  const server = app.listen(PORT, HOST, () => {
+    console.log(`AccessLab is running at http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}`);
+    console.log('  Home       /');
+    console.log('  Lens       /lens/');
+    console.log('  AccessGov  /accessgov/');
+  });
+  for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, async () => { server.close(); await closeBrowser(); process.exit(0); });
+}
+
+module.exports = app;
