@@ -1,0 +1,75 @@
+/* Home page */
+.hero { display: grid; gap: 2.5rem 3rem; align-items: center; padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(2.5rem, 5vw, 4.5rem); }
+@media (min-width: 62rem) { .hero { grid-template-columns: 1.1fr .9fr; } }
+.hero h1 { margin-bottom: .35em; max-width: 15ch; font-size: clamp(2.3rem, 1.2rem + 4.2vw, 4.1rem); }
+.hero .lede { margin-bottom: 1.6rem; }
+
+.scan-mini { background: var(--surface); border: 3px solid var(--text); border-radius: 22px; padding: 1.1rem 1.1rem 1rem; max-width: 40rem; }
+.scan-mini label { font: 800 1rem var(--font-display); font-stretch: 110%; }
+.scan-mini__row { display: flex; flex-wrap: wrap; gap: .7rem; }
+.scan-mini .input { flex: 1 1 15rem; }
+.scan-mini p { margin: .7rem 0 0; font-size: .95rem; color: var(--muted); }
+
+/* hanging station signs: the one moment of motion on this page */
+.gantry { display: grid; gap: 5.2rem; padding-top: 3.4rem; justify-items: start; }
+.hang { position: relative; width: min(100%, 27rem); }
+.hang--b { justify-self: end; }
+@media (max-width: 36rem) { .hang--b { justify-self: stretch; } .hang { width: 100%; } }
+.hang::before { content: ""; position: absolute; left: -.3rem; right: -.3rem; top: -3.4rem; height: .9rem; border-radius: 999px; background: var(--text); }
+.sign {
+  position: relative; display: block; text-decoration: none; color: var(--on-board); background: var(--board-a);
+  border-radius: var(--r-lg); padding: 1.7rem 1.8rem 1.9rem; transform-origin: 50% -3rem;
+  animation: swing 2.6s var(--ease) .35s 1 both; transition: transform .25s var(--ease);
+}
+.sign--b { background: var(--board-b); animation-delay: .55s; }
+.sign::before { content: ""; position: absolute; inset: 7px; border: 2px solid var(--keyline); border-radius: calc(var(--r-lg) - 7px); pointer-events: none; }
+html[data-theme="contrast"] .sign { border: 3px solid var(--text); }
+.sign::after { /* chains */ content: ""; position: absolute; left: 16%; right: 16%; top: -2.6rem; height: 2.6rem; border-inline: 3px solid var(--text); }
+.sign:hover { transform: translateY(5px); animation: none; }
+.sign:focus-visible { outline: 4px solid var(--focus); outline-offset: 6px; box-shadow: none; }
+.sign__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1.6rem; }
+.sign__arrow { width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 3px solid currentColor; display: grid; place-items: center; transition: transform .25s var(--ease); }
+.sign__arrow svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.sign--a:hover .sign__arrow { transform: translateX(-4px); }
+.sign--b:hover .sign__arrow { transform: translateX(4px); }
+.sign strong { display: block; font: 800 clamp(2rem, 1.3rem + 1.8vw, 2.7rem)/1 var(--font-display); font-stretch: 125%; letter-spacing: -.01em; margin-bottom: .55rem; }
+.sign span.d { display: block; font-size: 1.12rem; line-height: 1.45; max-width: 22rem; }
+@keyframes swing {
+  0% { transform: rotate(-7deg); } 22% { transform: rotate(4.5deg); } 44% { transform: rotate(-2.6deg); }
+  64% { transform: rotate(1.4deg); } 82% { transform: rotate(-.6deg); } 100% { transform: rotate(0); }
+}
+
+/* sections */
+.section { padding-block: clamp(2.5rem, 6vw, 4.5rem) 0; }
+.section__head { max-width: 40rem; margin-bottom: 2rem; }
+
+/* route map: the three stages are a real sequence, so they are numbered */
+.route { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; position: relative; counter-reset: stop; }
+@media (min-width: 52rem) { .route { grid-template-columns: repeat(3, 1fr); gap: 2.2rem; } }
+.route::before { content: ""; position: absolute; left: 1.7rem; top: 1.7rem; bottom: 1.7rem; width: 8px; margin-left: -4px; background: var(--primary); border-radius: 8px; transform-origin: top; }
+@media (min-width: 52rem) { .route::before { left: 1.7rem; right: 1.7rem; bottom: auto; top: 1.7rem; width: auto; height: 8px; margin: -4px 0 0; transform-origin: left; } }
+.js .route::before { transform: scale(0); }
+.js .route.is-in::before { transform: scale(1); transition: transform 1.4s var(--ease); }
+.route li { position: relative; padding-left: 4.6rem; counter-increment: stop; }
+@media (min-width: 52rem) { .route li { padding: 4.6rem 0 0; } }
+.route li::before {
+  content: counter(stop); position: absolute; left: 0; top: 0; width: 3.4rem; height: 3.4rem; border-radius: 50%;
+  display: grid; place-items: center; background: var(--accent); color: var(--on-accent); border: 4px solid var(--primary);
+  font: 800 1.35rem var(--font-display); font-stretch: 118%;
+}
+html[data-theme="dark"] .route li::before { border-color: var(--bg); box-shadow: 0 0 0 4px var(--primary); }
+.route h3 { margin-bottom: .3rem; }
+.route p { color: var(--muted); max-width: 22rem; }
+
+.pillars { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); }
+.pillar { display: grid; grid-template-columns: auto 1fr; gap: 0 1.2rem; align-items: start; padding: 1.6rem; }
+.pillar h3 { margin: 0 0 .15rem; font-stretch: 105%; }
+.pillar .q { font-weight: 700; margin: 0 0 .5rem; }
+.pillar .more { margin: 0; color: var(--muted); }
+
+.limits { display: grid; gap: 1.5rem 3rem; align-items: center; margin-top: 4.5rem; padding: clamp(1.8rem, 4vw, 3rem); }
+@media (min-width: 52rem) { .limits { grid-template-columns: 1.3fr 1fr; } }
+.limits h2 { color: #fff; }
+.limits p { max-width: 38rem; }
+.try { display: grid; gap: 1rem; }
+.try a.btn { justify-content: space-between; }

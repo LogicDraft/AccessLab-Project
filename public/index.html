@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AccessLab: scan any website for accessibility barriers</title>
+<meta name="description" content="Lens scans any web page for accessibility barriers. AccessGov is an accessible Seva One citizen services portal, built to remove them.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/prefs-boot.js"></script>
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/home.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-head">
+  <div class="wrap site-head__row">
+    <a class="brand" href="./" aria-label="AccessLab home">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="var(--board-a)"/><circle cx="22" cy="22" r="10" fill="none" stroke="#FFC61A" stroke-width="4.5"/><path d="M29.5 29.5L38 38" stroke="#FFC61A" stroke-width="5" stroke-linecap="round"/><circle cx="22" cy="22" r="3.2" fill="#fff"/></svg>
+      AccessLab
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="lens/">Lens</a></li>
+        <li><a href="accessgov/">AccessGov</a></li>
+      </ul>
+      <div data-prefs></div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap hero" aria-labelledby="h-hero">
+    <div>
+      <h1 id="h-hero">Is your government website open to everyone?</h1>
+      <p class="lede">Lens scans any page for the barriers that lock people out. AccessGov is an accessible Seva One citizen services portal, built to remove them.</p>
+      <form class="scan-mini" action="lens/" method="get">
+        <label for="mini-url">Website address to scan</label>
+        <div class="scan-mini__row">
+          <input class="input" id="mini-url" name="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="www.example.gov.in" required>
+          <input type="hidden" name="go" value="1">
+          <button class="btn btn--accent" type="submit">Scan this page</button>
+        </div>
+        <p>Paste a link and Lens starts straight away. A scan takes about 10 seconds.</p>
+      </form>
+    </div>
+
+    <div class="gantry">
+      <div class="hang">
+        <a class="sign sign--a" href="lens/">
+          <span class="sign__top">
+            <span class="pict" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg></span>
+            <span class="sign__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+          </span>
+          <strong>Lens</strong>
+          <span class="d">Paste a link. See who the page locks out and how to fix it.</span>
+        </a>
+      </div>
+      <div class="hang hang--b">
+        <a class="sign sign--b" href="accessgov/">
+          <span class="sign__top">
+            <span class="pict" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5m0 0l-3.5 6m3.5-6l3.5 6"/></svg></span>
+            <span class="sign__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </span>
+          <strong>AccessGov</strong>
+          <span class="d">An accessible Seva One citizen services portal, rebuilt so everyone can use it.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="paving" aria-hidden="true"></div>
+
+  <section class="wrap section" aria-labelledby="h-how">
+    <div class="section__head">
+      <h2 id="h-how">What Lens does with a link</h2>
+      <p class="lede">It works like a person would: open the page, try to use it, then explain what went wrong.</p>
+    </div>
+    <ol class="route">
+      <li>
+        <h3>Load</h3>
+        <p>Opens your link in a real Chrome browser, scrolls to the bottom and waits for the page to settle.</p>
+      </li>
+      <li>
+        <h3>Test</h3>
+        <p>Runs more than 90 WCAG 2.2 rules, then tabs through every control and squeezes the page to a phone-width screen.</p>
+      </li>
+      <li>
+        <h3>Explain</h3>
+        <p>Every problem comes with who it affects, why it matters and code to fix it. Download the list as a spreadsheet for your audit.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wrap section" aria-labelledby="h-checks">
+    <div class="section__head">
+      <h2 id="h-checks">Four questions behind every check</h2>
+      <p class="lede">WCAG groups its rules under four principles. Lens reports each problem under the question it answers.</p>
+    </div>
+    <div class="pillars">
+      <article class="card pillar">
+        <span class="pict" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span>
+        <div><h3>Perceivable</h3><p class="q">Can people see or hear it?</p><p class="more">Text for images, captions, readable contrast.</p></div>
+      </article>
+      <article class="card pillar">
+        <span class="pict" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M7 14h10"/></svg></span>
+        <div><h3>Operable</h3><p class="q">Can people use it without a mouse?</p><p class="more">Keyboard access, visible focus, large targets.</p></div>
+      </article>
+      <article class="card pillar">
+        <span class="pict" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-4.5 4v-4H4z"/></svg></span>
+        <div><h3>Understandable</h3><p class="q">Does it make sense?</p><p class="more">Page language, form labels, clear error messages.</p></div>
+      </article>
+      <article class="card pillar">
+        <span class="pict" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 01-12 0V8zM12 17v4"/></svg></span>
+        <div><h3>Robust</h3><p class="q">Does it work with assistive tools?</p><p class="more">Correct names and roles for screen readers and voice control.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="board on-panel limits">
+      <div>
+        <h2>Software finds only part of the problem</h2>
+        <p>Lens can see missing labels, weak contrast and broken keyboard access. It cannot judge whether alt text is meaningful, whether captions are accurate or whether a form makes sense to a first-time user. Every report ends with a review list of what a person still has to check, ideally with a screen reader such as NVDA.</p>
+      </div>
+      <div class="try">
+        <a class="btn btn--accent" href="lens/?demo=legacy&amp;go=1">Scan the legacy demo portal <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--accent" href="lens/?demo=accessgov&amp;go=1">Scan the AccessGov redesign <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <h2>AccessLab</h2>
+      <p>A community project on digital accessibility for public websites. Checks follow WCAG 2.2 Level A and AA.</p>
+      <p>AccessGov is an unofficial accessible concept redesign of the Seva One citizen services portal. It collects no data and its content is illustrative. The legacy demo portal is fictional. Neither is an official government website.</p>
+    </div>
+    <div>
+      <h2>Explore</h2>
+      <ul>
+        <li><a href="lens/">Lens: scan a website</a></li>
+        <li><a href="accessgov/">AccessGov: the Seva One portal redesign</a></li>
+        <li><a href="demo/legacy.html">The legacy demo portal</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/prefs.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>

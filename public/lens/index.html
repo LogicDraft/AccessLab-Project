@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lens: scan a website for accessibility problems</title>
+<meta name="description" content="Paste a link and Lens finds the accessibility problems on that page, explains who each one affects and shows how to fix it.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script src="../assets/prefs-boot.js"></script>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="lens.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-head">
+  <div class="wrap site-head__row">
+    <a class="brand" href="../" aria-label="AccessLab home">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="var(--board-a)"/><circle cx="22" cy="22" r="10" fill="none" stroke="#FFC61A" stroke-width="4.5"/><path d="M29.5 29.5L38 38" stroke="#FFC61A" stroke-width="5" stroke-linecap="round"/><circle cx="22" cy="22" r="3.2" fill="#fff"/></svg>
+      AccessLab
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="./" aria-current="page">Lens</a></li>
+        <li><a href="../accessgov/">AccessGov</a></li>
+      </ul>
+      <div data-prefs></div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap lens-hero" aria-labelledby="h-lens">
+    <h1 id="h-lens">Paste a link. See who the page locks out.</h1>
+    <p class="lede">Lens opens the page in a real browser, tests it against WCAG 2.2 and lists every problem it finds with a fix. Scanning starts the moment you paste.</p>
+
+    <form class="scan-box" id="scan-form" novalidate>
+      <label for="url">Website address to scan</label>
+      <div class="scan-box__row">
+        <input class="input" id="url" name="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="www.example.gov.in" aria-describedby="url-hint url-error">
+        <button class="btn btn--accent" type="submit" id="scan-btn">Scan this page</button>
+      </div>
+      <p class="hint" id="url-hint">Paste a full link or just the domain. Lens scans one page at a time and does not log in to anything.</p>
+      <p class="field-error" id="url-error" hidden></p>
+    </form>
+
+    <div class="quick" role="group" aria-labelledby="quick-lbl">
+      <span class="lbl" id="quick-lbl">No link handy? Try:</span>
+      <button class="chip" type="button" data-demo="legacy">The legacy demo portal</button>
+      <button class="chip" type="button" data-demo="accessgov">The AccessGov redesign</button>
+    </div>
+
+    <details class="shortlist">
+      <summary>Government sites from the project audit</summary>
+      <ul id="shortlist"></ul>
+    </details>
+
+    <div class="recent" id="recent" hidden>
+      <h2 id="h-recent" style="font-size:1.3rem;margin:0">Recent scans in this browser</h2>
+      <ul id="recent-list"></ul>
+      <p style="margin:.4rem 0 0"><button class="btn btn--quiet btn--sm" type="button" id="recent-clear">Clear this list</button></p>
+    </div>
+
+    <div class="note" id="mode-note" hidden></div>
+    <p class="sr-live" id="live" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="wrap" id="progress" hidden aria-labelledby="h-progress">
+    <div class="progress">
+      <div>
+        <h2 id="h-progress">Scanning</h2>
+        <p class="url" id="progress-url"></p>
+        <ol class="steps" id="steps"></ol>
+        <div class="cancel-row"><button class="btn btn--sm" type="button" id="cancel-btn">Cancel scan</button></div>
+      </div>
+      <div class="mock" aria-hidden="true" id="mock">
+        <i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i>
+        <span class="mpin" style="left:10%;top:6%">1</span>
+        <span class="mpin" style="left:84%;top:22%">2</span>
+        <span class="mpin" style="left:14%;top:46%">3</span>
+        <span class="mpin" style="left:88%;top:58%">4</span>
+        <span class="mpin" style="left:60%;top:76%">5</span>
+        <span class="beam"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="error" hidden aria-labelledby="h-error">
+    <div class="err-box" id="error-box" tabindex="-1">
+      <h2 id="h-error">Lens could not scan that page</h2>
+      <p id="error-msg"></p>
+      <p id="error-tip"></p>
+      <div class="actions">
+        <button class="btn btn--primary" type="button" id="retry-btn">Try again</button>
+        <button class="btn" type="button" id="error-demo-btn">Scan the demo portal instead</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap report" id="report" hidden aria-label="Scan report"></section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <h2>About Lens</h2>
+      <p>Lens runs axe-core and its own keyboard and layout checks in a headless Chrome browser. Automatic tools find only part of the barriers on a page. Always finish with a manual review and a screen reader test.</p>
+    </div>
+    <div>
+      <h2>Explore</h2>
+      <ul>
+        <li><a href="../">AccessLab home</a></li>
+        <li><a href="../accessgov/">AccessGov: the Seva One portal redesign</a></li>
+        <li><a href="../demo/legacy.html">The legacy demo portal</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<nav class="lens-float-dock" id="lens-float-dock" aria-label="AccessLab navigation">
+  <span class="lens-float-grip" aria-hidden="true" title="Drag to move">&#x22EE;&#x22EE;</span>
+  <a href="../" class="lens-float-btn" draggable="false">Home</a>
+  <a href="../accessgov/" class="lens-float-btn lens-float-btn--accent" draggable="false">AccessGov</a>
+</nav>
+
+<script src="../assets/prefs.js"></script>
+<script src="lens.js"></script>
+</body>
+</html>
